@@ -1,5 +1,6 @@
 import "./styles.css";
-
+import { updateList } from "./updateListArr.js";
+import { render } from "./createDOM.js";
 import { createToDoEvent } from "./createToDoEvent.js";
 // title description dueDate notes priority
 const sampleEvent = new createToDoEvent('Dishes', 'I need to do the dishes', Date, 'I have lots of notes about this', 'high');
