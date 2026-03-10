@@ -1,3 +1,5 @@
+import { format } from 'date-fns';
+
 export function render(obj) {
 
     const domTitle = document.createElement('div');
@@ -6,7 +8,8 @@ export function render(obj) {
     
     const domDueDate = document.createElement('div');
     domDueDate.classList.add('domDueDate');
-    domDueDate.textContent = `${obj.dueDate}`;
+    const formattedDate = format(obj.dueDate, 'MMMM do, yyyy');
+    domDueDate.textContent = `${formattedDate}`;
 
     const domDescription = document.createElement('div');
     domDescription.classList.add('domDescription');
@@ -20,10 +23,14 @@ export function render(obj) {
     domIsCompleted.classList.add('domIsCompleted');
     domIsCompleted.textContent = `${obj.isCompleted}`;
 
+    const deleteBtn = document.createElement('button');
+    deleteBtn.classList.add('deleteBtn');
+    deleteBtn.textContent = 'Remove Item';
+
     const container = document.createElement('div');
     container.classList.add('list');
     
     document.body.append(container);
 
-    container.append(domTitle, domDueDate, domDescription, domPriority, domIsCompleted);
+    container.append(domTitle, domDueDate, domDescription, domPriority, domIsCompleted, deleteBtn);
 };
