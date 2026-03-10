@@ -6,6 +6,12 @@ import { createToDoEvent } from "./createToDoEvent.js";
 const sampleEvent = new createToDoEvent('Dishes', 'I need to do the dishes', Date, 'I have lots of notes about this', 'high');
 
 console.log(sampleEvent);
+render(sampleEvent);
+const toDoList = [];
+updateList(sampleEvent, toDoList);
+console.log(toDoList);
+
+// create new todo item, push to array, for (const item of toDoList) {toDoList.forEach(render())}
 
 /* 
 making a to do list
