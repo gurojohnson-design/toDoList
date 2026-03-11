@@ -2,7 +2,7 @@ import "./styles.css";
 import { updateList } from "./updateListArr.js";
 import { render } from "./createDOM.js";
 import { createToDoEvent } from "./createToDoEvent.js";
-
+import { createProject } from "./createFolders.js";
 
 
 // title description dueDate notes priority
@@ -33,15 +33,20 @@ needs to have
     delete button
 
 
-    projects or ways to group the to do items
+TO DO GOING FORWARD:
 
-    download date-fns and figure out how to implement
+    projects or ways to group the to do items
 
     figure out how to use localStorage
         going to need to stingify and parse data for this
 
+        i think when the submit button is pressed on the form, pushing it to local storage is going to be a step there.
+
+        going to make a method that pushes it to storage and generates a random id number like the books for the 'key' and then the object being created is the 'value'
+
+        idk why i would need to pull anything from storage, but i should probably write the method for it in the same js file as the push to storage method.
+
+        should also include the delete from local storage method here as well
+
 where to begin...
 */
-
-// DOM stuff will go in here i suppose
-

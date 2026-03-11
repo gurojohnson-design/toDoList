@@ -9,6 +9,7 @@ export class createToDoEvent {
         this.notes = notes || [];
         this.priority = priority;
         this.isCompleted = false;
+        this.idTag = crypto.randomUUID();
     }
     
     getDueDate() {
