@@ -2,7 +2,7 @@ import "./styles.css";
 import { updateList } from "./updateListArr.js";
 import { render } from "./createDOM.js";
 import { createToDoEvent } from "./createToDoEvent.js";
-import { createProject } from "./createFolders.js";
+import { createFolders } from "./createFolders.js";
 
 
 // title description dueDate notes priority
@@ -35,7 +35,12 @@ needs to have
 
 TO DO GOING FORWARD:
 
-    projects or ways to group the to do items
+    make form for new items and make form for new folders
+
+
+
+to do later:
+
 
     figure out how to use localStorage
         going to need to stingify and parse data for this

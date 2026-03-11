@@ -1,6 +1,6 @@
 import { createToDoEvent } from "./createToDoEvent.js";
 
-export class createProject {
+export class createFolders {
   constructor(title) {
     this.title = title;
     this.items = [];
@@ -33,22 +33,4 @@ export class createProject {
     });
   }
 
-  // Serialization for storage
-  toJSON() {
-    return {
-      name: this.name,
-      description: this.description,
-      creationDate: this.creationDate.toISOString(),
-      id: this.id,
-      items: this.items.map(item => item.toJSON()) // Assuming TodoItem has toJSON()
-    };
-  }
-
-  // Static method to create from JSON (for loading saved data)
-  static fromJSON(data) {
-    const project = new Project(data.name, data.description, new Date(data.creationDate));
-    project.id = data.id;
-    project.items = data.items.map(itemData => TodoItem.fromJSON(itemData)); // Add fromJSON to TodoItem
-    return project;
-  }
 }
