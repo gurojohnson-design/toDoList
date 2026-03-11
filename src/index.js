@@ -18,7 +18,21 @@ console.log(toDoList);
 
 // create new todo item, push to array, for (const item of toDoList) {toDoList.forEach(render())}
 
+const toDoForm = document.getElementById('toDoForm');
+toDoForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    
+    const title = document.getElementById('title').value;
+    const dueDate = document.getElementById('dueDate').value;
+    const priority = document.getElementById('priority').value;
+    const notes = document.getElementById('notes').value.split(',').map(note => note.trim());
 
+    const newItem = new createToDoEvent(title, dueDate, notes, priority);
+
+    console.log('New To Do Created:', newItem); // logging for testing but would get added to arrays and whatnot in reallife
+
+    toDoForm.reset();
+});
 
 
 
@@ -35,7 +49,7 @@ needs to have
 
 TO DO GOING FORWARD:
 
-    make form for new items and make form for new folders
+    figure out how to make submit button send info to JS to create a new to do item
 
 
 

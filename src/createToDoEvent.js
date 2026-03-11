@@ -2,9 +2,8 @@
 // then run this and display contents
 
 export class createToDoEvent {
-    constructor(title, description, dueDate, notes, priority) {
+    constructor(title, dueDate, notes, priority) {
         this.title = title;
-        this.description = description;
         this.dueDate = dueDate;
         this.notes = notes || [];
         this.priority = priority;
