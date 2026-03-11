@@ -1,36 +1,25 @@
 import "./styles.css";
-import { updateList } from "./updateListArr.js";
 import { render } from "./createDOM.js";
-import { createToDoEvent } from "./createToDoEvent.js";
+import { addNewToDoItem } from "./createToDoEvent.js";
 import { createFolders } from "./createFolders.js";
 
 
 // title description dueDate notes priority
 
-let today = Date();
-const sampleEvent = new createToDoEvent('Dishes', 'I need to do the dishes', today, 'I have lots of notes about this', 'high');
-
-console.log(sampleEvent);
-render(sampleEvent);
 const toDoList = [];
-updateList(sampleEvent, toDoList);
-console.log(toDoList);
-
+render(toDoList);
 // create new todo item, push to array, for (const item of toDoList) {toDoList.forEach(render())}
 
 const toDoForm = document.getElementById('toDoForm');
 toDoForm.addEventListener('submit', (event) => {
+    // prevent refresh
     event.preventDefault();
-    
-    const title = document.getElementById('title').value;
-    const dueDate = document.getElementById('dueDate').value;
-    const priority = document.getElementById('priority').value;
-    const notes = document.getElementById('notes').value.split(',').map(note => note.trim());
+    // create new to do item and push to array
+    addNewToDoItem(toDoList);
+    // render the array
+    render(toDoList);
 
-    const newItem = new createToDoEvent(title, dueDate, notes, priority);
-
-    console.log('New To Do Created:', newItem); // logging for testing but would get added to arrays and whatnot in reallife
-
+    console.log(toDoList);
     toDoForm.reset();
 });
 
@@ -50,6 +39,10 @@ needs to have
 TO DO GOING FORWARD:
 
     figure out how to make submit button send info to JS to create a new to do item
+
+
+when submit is clicked we can createToDoEvent() - have that object pushed to an array - 
+
 
 
 

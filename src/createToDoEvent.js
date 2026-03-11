@@ -1,7 +1,7 @@
 // press add button and prompt form of needed info
 // then run this and display contents
 
-export class createToDoEvent {
+class createToDoEvent {
     constructor(title, dueDate, notes, priority) {
         this.title = title;
         this.dueDate = dueDate;
@@ -38,7 +38,13 @@ export class createToDoEvent {
         if (!levels.includes(newPriority)) throw new Error ('Invalid priority');
         this.priority = newPriority;
     }
+};
 
+export function addNewToDoItem(toDoArr) {
+    const title = document.getElementById('title').value;
+    const dueDate = document.getElementById('dueDate').value;
+    const notes = document.getElementById('notes').value;
+    const priority = document.getElementById('priority').value;
 
-
+    toDoArr.push(new createToDoEvent(title, dueDate, notes, priority));
 }

@@ -1,4 +1,4 @@
-import { createToDoEvent } from "./createToDoEvent.js";
+import { addNewToDoItem } from "./createToDoEvent.js";
 
 export class createFolders {
   constructor(title) {
