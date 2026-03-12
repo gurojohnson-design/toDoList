@@ -4,6 +4,15 @@ export function render(array) {
     document.getElementById('stickStuffHere').textContent = '';
 
     for (const obj of array) {
+
+        const folderItems = document.createElement('div');
+        folderItems.classList.add('folderItems');
+        folderItems.textContent = obj.items;
+
+        const uuid = document.createElement('div');
+        uuid.classList.add('uuid');
+        uuid.textContent = obj.idTag;
+
         const domTitle = document.createElement('div');
         domTitle.classList.add('title');
         domTitle.textContent = obj.title;
@@ -33,6 +42,35 @@ export function render(array) {
         card.classList.add('card');
         document.getElementById('stickStuffHere').append(card)
 
-        card.append(domTitle, domDueDate, domPriority, domIsCompleted, domNotes, deleteBtn);
+        card.append(uuid, domTitle, domDueDate, domPriority, domIsCompleted, domNotes, deleteBtn);
+    }
+};
+
+export function renderFolder(array) {
+    document.getElementById('stickStuffHere').textContent = '';
+
+    for (const obj of array) {
+
+        const folderItems = document.createElement('div');
+        folderItems.classList.add('folderItems');
+        folderItems.textContent = obj.items;
+
+        const uuid = document.createElement('div');
+        uuid.classList.add('uuid');
+        uuid.textContent = obj.idTag;
+
+        const domTitle = document.createElement('div');
+        domTitle.classList.add('title');
+        domTitle.textContent = obj.title;
+
+        const deleteBtn = document.createElement('button');
+        deleteBtn.id ='deleteBtn';
+        deleteBtn.textContent = 'Remove Folder';
+
+        const card = document.createElement('div');
+        card.classList.add('card');
+        document.getElementById('stickStuffHere').append(card)
+
+        card.append(uuid, domTitle, deleteBtn);
     }
 };

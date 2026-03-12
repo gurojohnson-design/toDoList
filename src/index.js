@@ -1,7 +1,7 @@
 import "./styles.css";
-import { render } from "./createDOM.js";
+import { render, renderFolder } from "./createDOM.js";
 import { addNewToDoItem } from "./createToDoEvent.js";
-import { createFolders } from "./createFolders.js";
+import { createFolderSubmission, makeNewFolderBtn } from "./createFolders.js";
 
 
 // title description dueDate notes priority
@@ -10,6 +10,7 @@ const toDoList = [];
 render(toDoList);
 // create new todo item, push to array, for (const item of toDoList) {toDoList.forEach(render())}
 
+// pull in todo form and add submit event listener
 const toDoForm = document.getElementById('toDoForm');
 toDoForm.addEventListener('submit', (event) => {
     // prevent refresh
@@ -23,6 +24,25 @@ toDoForm.addEventListener('submit', (event) => {
     toDoForm.reset();
 });
 
+//make the new folder button
+makeNewFolderBtn();
+
+//add an event listener to show new folder form
+document.getElementById('newFolder').addEventListener('click', () => {
+        const formContainer = document.getElementById('folderFormContainer');
+        formContainer.style.display='block'
+    })
+
+const folderArray = [];
+// add event listener to folder form submission
+document.getElementById('folderForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    createFolderSubmission(folderArray);
+    // need to render the folder here
+    renderFolder(folderArray);
+    console.log(folderArray);
+    folderForm.reset();
+})
 
 
 /* 
