@@ -2,13 +2,14 @@
 // then run this and display contents
 
 class createToDoEvent {
-    constructor(title, dueDate, notes, priority) {
+    constructor(title, dueDate, notes, priority, parentFolder) {
         this.title = title;
         this.dueDate = dueDate;
         this.notes = notes || [];
         this.priority = priority;
         this.isCompleted = false;
         this.idTag = crypto.randomUUID();
+        this.parentFolder = parentFolder;
     }
     
     getDueDate() {
@@ -45,6 +46,7 @@ export function addNewToDoItem(toDoArr) {
     const dueDate = document.getElementById('dueDate').value;
     const notes = document.getElementById('notes').value;
     const priority = document.getElementById('priority').value;
+    const parentFolder = document.getElementById('folder').value
 
-    toDoArr.push(new createToDoEvent(title, dueDate, notes, priority));
+    toDoArr.push(new createToDoEvent(title, dueDate, notes, priority, parentFolder));
 }

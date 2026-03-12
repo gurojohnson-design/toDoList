@@ -8,7 +8,6 @@ import { createFolderSubmission, makeNewFolderBtn } from "./createFolders.js";
 
 const toDoList = [];
 render(toDoList);
-// create new todo item, push to array, for (const item of toDoList) {toDoList.forEach(render())}
 
 // pull in todo form and add submit event listener
 const toDoForm = document.getElementById('toDoForm');
@@ -24,44 +23,45 @@ toDoForm.addEventListener('submit', (event) => {
     toDoForm.reset();
 });
 
+const projects = [];
+renderFolder(projects);
+// add event listener to folder form submission
+document.getElementById('folderForm').addEventListener('submit', (event) => {
+    event.preventDefault();
+    createFolderSubmission(projects);
+    // render folder
+    renderFolder(projects);
+    console.log(projects);
+    folderForm.reset();
+})
+
 //make the new folder button
 makeNewFolderBtn();
 
 //add an event listener to show new folder form
 document.getElementById('newFolder').addEventListener('click', () => {
         const formContainer = document.getElementById('folderFormContainer');
-        formContainer.style.display='block'
+        formContainer.style.display='block';
     })
+// get all the delete buttons to work
 
-const folderArray = [];
-// add event listener to folder form submission
-document.getElementById('folderForm').addEventListener('submit', (event) => {
-    event.preventDefault();
-    createFolderSubmission(folderArray);
-    // need to render the folder here
-    renderFolder(folderArray);
-    console.log(folderArray);
-    folderForm.reset();
+document.body.addEventListener('click', (event) => {
+    if (event.target.classList.contains('deleteBtn')) {
+        const cardIdElement = event.target.closest('.card').querySelector('.uuid');
+        const objId = cardIdElement ? cardIdElement.textContent : null;
+        const objIndex = Array.findIndex(item => item.id === objId);
+        if (objIndex !== -1) {
+            Array.splice(objIndex, 1);
+            const deletedObj = event.target.closest('.card');
+            deletedObj.remove();
+        }
+    }
 })
 
-
+// make the selected project on to do item form have a value that is equal to its title name and then in the to-do item that value gets put in the object and we use that ID in Groc's formula
 /* 
-making a to do list
-needs to have
-    title
-    description
-    dueDate
-    priority level
-    notes section
-    delete button
-
 
 TO DO GOING FORWARD:
-
-    figure out how to make submit button send info to JS to create a new to do item
-
-
-when submit is clicked we can createToDoEvent() - have that object pushed to an array - 
 
 
 
