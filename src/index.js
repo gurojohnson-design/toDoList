@@ -42,13 +42,25 @@ makeNewFolderBtn();
 document.getElementById('newFolder').addEventListener('click', () => {
         const formContainer = document.getElementById('folderFormContainer');
         formContainer.style.display='block';
-    })
-// get all the delete buttons to work
+    }
+)
 
+
+// get all the delete buttons to work
 document.body.addEventListener('click', (event) => {
     if (event.target.classList.contains('deleteBtn')) {
+
+        const card = event.target.closest('.card');
+
+        const cardParentFolder = event.target.closest('.card').querySelector('.parentFolder');
+
+        const projectTitle = cardParentFolder ? cardParentFolder.textContent : null;
+
+        const project = projects.find(p => p.title === projectTitle);
+
         const cardIdElement = event.target.closest('.card').querySelector('.uuid');
-        const objId = cardIdElement ? cardIdElement.textContent : null;
+
+        
         const objIndex = Array.findIndex(item => item.id === objId);
         if (objIndex !== -1) {
             Array.splice(objIndex, 1);
