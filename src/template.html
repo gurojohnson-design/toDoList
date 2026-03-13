@@ -10,43 +10,37 @@
         <h1>Hello welcome </h1>
         <button id="newToDo">New To Do Item</button>
     </div>
+    
+    <div id="toDoFormContainer">
+        <form action="" method="get" id="toDoForm">
+            <div class="formRow">
+                <label for="title">Title:</label>
+                <input type="text" name="title" id="title" required>
+            </div>
+            <div class="formRow">
+                <label for="dueDate">Get Done By:</label>
+                <input type="date" name="dueDate" id="dueDate" required>
+            </div>
+            <div class="formRow">
+                <select id="priority">
+                    <option value="low">Low</option>
+                    <option value="medium">Medium</option>
+                    <option value="high">High</option>
+                </select>
+            </div>
+            <div class="formRow">
+                <label for="notes">Notes:</label>
+                <input type="text" name="notes" id="notes">
+            </div>
+            <div class="formRow">
+                <button type="submit" id="toDoSubmitBtn">Submit</button>
+                <button type="button" id="toDoDone">Done</button>
+                
+            </div>
+        </form>
+    </div>
+    
     <div id="content">
-
-        <div id="toDoFormContainer">
-            <form action="" method="get" id="toDoForm">
-                <div class="formRow">
-                    <label for="title">Title:</label>
-                    <input type="text" name="title" id="title" required>
-                </div>
-                <div class="formRow">
-                    <label for="dueDate">Get Done By:</label>
-                    <input type="date" name="dueDate" id="dueDate" required>
-                </div>
-                <div class="formRow">
-                    <select id="priority">
-                        <option value="low">Low</option>
-                        <option value="medium">Medium</option>
-                        <option value="high">High</option>
-                    </select>
-                </div>
-                <div class="formRow">
-                    <label for="notes">Notes:</label>
-                    <input type="text" name="notes" id="notes">
-                </div>
-                <div class="formRow">
-                    <label for="folder">Save To:</label>
-                    <select name="folder" id="folder">
-                        <option value="toDoList">My To Do List</option>
-                    </select>
-                </div>
-                <div class="formRow">
-                    <button type="submit" id="toDoSubmitBtn">Submit</button>
-                    <button id="toDoDone">Done</button>
-
-                </div>
-            </form>
-        </div>
-
     </div>
 
     <div id="sidebar">
@@ -58,9 +52,10 @@
                     <input type="text" name="folderTitle" id="folderTitle" required>
                     <div class="formRow">
                         <button type="submit" id="folderSubmitBtn">Submit</button>
-                        <button id="folderDone">Done</button>
+                        <button type="button" id="folderDone">Done</button>
                     </div>
-                </form>
+                </div>
+            </form>
         </div>
         <div id="folderList"></div>
 

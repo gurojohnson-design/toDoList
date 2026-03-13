@@ -1,78 +1,75 @@
-import { format } from 'date-fns';
+import { format } from "date-fns";
 
-export function render(array) {
-    document.getElementById('content').textContent = '';
+export function renderTodos(array) {
 
-    for (const obj of array) {
+    const content = document.getElementById("content");
 
-        const domFolder = document.createElement('div');
-        domFolder.classList.add('parentFolder');
-        domFolder.textContent = obj.parentFolder;
+    content.textContent = "";
 
-        const uuid = document.createElement('div');
-        uuid.classList.add('uuid');
+    array.forEach(obj => {
+
+        const card = document.createElement("div");
+        card.classList.add("card", "toDoItem");
+
+        const uuid = document.createElement("div");
+        uuid.classList.add("uuid");
         uuid.textContent = obj.idTag;
 
-        const domTitle = document.createElement('div');
-        domTitle.classList.add('title');
-        domTitle.textContent = obj.title;
-        
-        const domDueDate = document.createElement('div');
-        domDueDate.classList.add('domDueDate');
-        const formattedDate = format(obj.dueDate, 'MMMM do, yyyy');
-        domDueDate.textContent = formattedDate;
+        const title = document.createElement("div");
+        title.classList.add("title");
+        title.textContent = obj.title;
 
-        const domPriority = document.createElement('div');
-        domPriority.classList.add('domPriority');
-        domPriority.textContent = obj.priority;
+        const due = document.createElement("div");
+        due.classList.add("dueDate");
 
-        const domIsCompleted = document.createElement('div');
-        domIsCompleted.classList.add('domIsCompleted');
-        domIsCompleted.textContent = obj.isCompleted;
+        const formatted = format(new Date(obj.dueDate), "MMMM do, yyyy");
 
-        const domNotes = document.createElement('div');
-        domNotes.classList.add('notes');
-        domNotes.textContent = obj.notes;
+        due.textContent = formatted;
 
-        const deleteBtn = document.createElement('button');
-        deleteBtn.id ='deleteBtn';
-        deleteBtn.classList.add('deleteBtn')
-        deleteBtn.textContent = 'Remove Item';
+        const priority = document.createElement("div");
+        priority.classList.add("priority");
+        priority.textContent = obj.priority;
 
-        const card = document.createElement('div');
-        card.classList.add('card', 'toDoItem');
-        document.getElementById('content').append(card)
+        const notes = document.createElement("div");
+        notes.classList.add("notes");
+        notes.textContent = obj.notes;
 
-        card.append(uuid, domTitle, domDueDate, domPriority, domIsCompleted, domNotes, domFolder, deleteBtn);
-    }
-};
+        const deleteBtn = document.createElement("button");
+        deleteBtn.classList.add("deleteBtn");
+        deleteBtn.textContent = "Remove Item";
 
-export function renderFolder(array) {
-    document.getElementById('folderList').textContent = '';
+        card.append(uuid, title, due, priority, notes, deleteBtn);
 
-    for (const obj of array) {
+        content.append(card);
+    });
+}
 
-        const folderItems = document.createElement('div');
-        folderItems.classList.add('folderItems');
-        folderItems.textContent = obj.items;
+export function renderFolders(array) {
 
-        const uuid = document.createElement('div');
-        uuid.classList.add('uuid');
+    const sidebar = document.getElementById("folderList");
+
+    sidebar.textContent = "";
+
+    array.forEach(obj => {
+
+        const card = document.createElement("div");
+
+        card.classList.add("folder");
+
+        const uuid = document.createElement("div");
+        uuid.classList.add("uuid");
         uuid.textContent = obj.idTag;
 
-        const domTitle = document.createElement('div');
-        domTitle.classList.add('title');
-        domTitle.textContent = obj.title;
+        const title = document.createElement("div");
+        title.classList.add("title");
+        title.textContent = obj.title;
 
-        const deleteBtn = document.createElement('button');
-        deleteBtn.classList.add('deleteBtn');
-        deleteBtn.id ='deleteBtn';
-        deleteBtn.textContent = 'Remove Folder';
+        const deleteBtn = document.createElement("button");
+        deleteBtn.classList.add("deleteBtn");
+        deleteBtn.textContent = "Remove Item";
 
-        const card = document.createElement('div');
-        card.classList.add('card', 'folder');
-        document.getElementById('sidebar').append(card)
+        card.append(uuid, title, deleteBtn);
 
-        card.append(uuid, domTitle, deleteBtn);
-    }
-};
+        sidebar.append(card);
+    });
+}

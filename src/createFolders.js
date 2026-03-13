@@ -1,23 +1,29 @@
-class createFolders {
-  constructor(title) {
-    this.title = title;
-    this.items = [];
-    this.idTag = crypto.randomUUID();
-  };
-
-  
-}
-
-
 export function makeNewFolderBtn() {
-    const newFolder = document.createElement('button');
-    newFolder.id = 'newFolder';
-    newFolder.textContent = 'Create New Folder';
-    document.getElementById('sidebarTop').append(newFolder);
+
+    const btn = document.createElement("button");
+
+    btn.id = "newFolder";
+    btn.textContent = "New Folder";
+
+    document.getElementById("sidebarTop").append(btn);
+
+    btn.addEventListener("click", () => {
+
+        const container = document.getElementById("folderFormContainer");
+
+        container.style.display = "block";
+    });
 }
 
-export function createFolderSubmission(folderArray) {
+export function createFolderSubmission(projects) {
 
-    const folderTitle = document.getElementById('folderTitle').value;
-    folderArray.push(new createFolders(folderTitle));
+    const title = document.getElementById("folderTitle").value;
+
+    const folder = {
+        idTag: crypto.randomUUID(),
+        title,
+        items: []
+    };
+
+    projects.push(folder);
 }
