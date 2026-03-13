@@ -1,7 +1,7 @@
 import { format } from 'date-fns';
 
 export function render(array) {
-    document.getElementById('stickStuffHere').textContent = '';
+    document.getElementById('content').textContent = '';
 
     for (const obj of array) {
 
@@ -40,15 +40,15 @@ export function render(array) {
         deleteBtn.textContent = 'Remove Item';
 
         const card = document.createElement('div');
-        card.classList.add('card');
-        document.getElementById('stickStuffHere').append(card)
+        card.classList.add('card', 'toDoItem');
+        document.getElementById('content').append(card)
 
         card.append(uuid, domTitle, domDueDate, domPriority, domIsCompleted, domNotes, domFolder, deleteBtn);
     }
 };
 
 export function renderFolder(array) {
-    document.getElementById('stickStuffHere').textContent = '';
+    document.getElementById('folderList').textContent = '';
 
     for (const obj of array) {
 
@@ -70,8 +70,8 @@ export function renderFolder(array) {
         deleteBtn.textContent = 'Remove Folder';
 
         const card = document.createElement('div');
-        card.classList.add('card');
-        document.getElementById('stickStuffHere').append(card)
+        card.classList.add('card', 'folder');
+        document.getElementById('sidebar').append(card)
 
         card.append(uuid, domTitle, deleteBtn);
     }

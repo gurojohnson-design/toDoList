@@ -4,13 +4,21 @@ import { addNewToDoItem } from "./createToDoEvent.js";
 import { createFolderSubmission, makeNewFolderBtn } from "./createFolders.js";
 
 
-// title description dueDate notes priority
+// make to do item arr 
 
 const toDoList = [];
-render(toDoList);
+
+
+// make array for projects 
+const projects = [];
+
+
+//make the newFolderBtn
+makeNewFolderBtn();
+
 
 // pull in todo form and add submit event listener
-const toDoForm = document.getElementById('toDoForm');
+const toDoForm = document.getElementById('toDoSubmitBtn');
 toDoForm.addEventListener('submit', (event) => {
     // prevent refresh
     event.preventDefault();
@@ -23,8 +31,39 @@ toDoForm.addEventListener('submit', (event) => {
     toDoForm.reset();
 });
 
-const projects = [];
-renderFolder(projects);
+
+// display each form
+
+document.getElementById('newToDo').addEventListener('click', () => {
+    document.getElementById('toDoFormContainer').style.display = 'block';
+});
+
+
+document.getElementById('toDoDone').addEventListener('click', () => {
+    document.getElementById('toDoFormContainer').style.display = 'none';
+})
+
+
+document.getElementById('newFolder').addEventListener('click', () => {
+    document.getElementById('folderFormContainer').style.display = 'block';
+});
+
+
+document.getElementById('folderDone').addEventListener('click', () => {
+    document.getElementById('folderFormContainer').style.display = 'none';
+});
+
+// add click listener for any folders to set this.items to display in content
+
+document.body.addEventListener('click', (event) => {
+    if (event.target.classList.contains('card' && 'folder')) {
+        render(this.items);
+    };
+})
+
+
+
+
 // add event listener to folder form submission
 document.getElementById('folderForm').addEventListener('submit', (event) => {
     event.preventDefault();
@@ -32,20 +71,13 @@ document.getElementById('folderForm').addEventListener('submit', (event) => {
     // render folder
     renderFolder(projects);
     console.log(projects);
-    folderForm.reset();
+    document.getElementById('folderForm').reset();
 })
 
-//make the new folder button
-makeNewFolderBtn();
-
-//add an event listener to show new folder form
-document.getElementById('newFolder').addEventListener('click', () => {
-        const formContainer = document.getElementById('folderFormContainer');
-        formContainer.style.display='block';
-    }
-)
 
 
+
+// COME BACK TO THIS
 // get all the delete buttons to work
 document.body.addEventListener('click', (event) => {
     if (event.target.classList.contains('deleteBtn')) {
@@ -70,12 +102,18 @@ document.body.addEventListener('click', (event) => {
     }
 })
 
-// make the selected project on to do item form have a value that is equal to its title name and then in the to-do item that value gets put in the object and we use that ID in Groc's formula
+
+
+
+
+
 /* 
 
 TO DO GOING FORWARD:
 
+need to fix the delete button functions to just delete the things they created and the array that their on. might need to go into the render functinos and set the delete buttons apart from each other.
 
+need to make it so that folders are clickable and that they cause content to be wiped and then populated with their own array of items. and then when a new item is added its added to the active folder
 
 
 to do later:
