@@ -123,7 +123,6 @@ document.addEventListener("DOMContentLoaded", () => {
             }
         }    
     });
-    console.log(state.projects);
 });
 
 
